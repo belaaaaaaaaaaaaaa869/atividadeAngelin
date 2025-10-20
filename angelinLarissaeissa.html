@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Calculadora de Gastos Diários</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f9e1ea; /* Rosa claro de fundo */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 40px;
+      }
+      h1 {
+        color: #d13c87; /* Rosa mais escuro para o título */
+      }
+      .container {
+        background: #f5c2d7; /* Fundo da caixa em rosa suave */
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(189, 112, 154, 0.8);
+        width: 320px;
+      }
+      input {
+        width: 90%;
+        padding: 6px;
+        margin: 5px 0;
+        border: 1px solid #e08da7; /* Bordas em rosa suave */
+        border-radius: 5px;
+      }
+      button {
+        margin: 5px;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 5px;
+        background: #ec7bbf; /* Cor de fundo dos botões em rosa */
+        color: white;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #e0508d; /* Cor de hover mais escura */
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 15px;
+      }
+      li {
+        font-size: 16px;
+        color: #ad4a73; /* Cor das descrições das despesas */
+      }
+      h3 {
+        color: #c34065; /* Cor do título de "Total" */
+      }
+    </style>
+  </head>
+  <body>
+    <h1>💰 Calculadora de Gastos</h1>
+    <div class="container">
+      <label>Descrição:</label><br />
+      <input
+        type="text"
+        id="descricao"
+        placeholder="Ex: Café, ônibus..."
+      /><br />
+
+      <label>Valor (R$):</label><br />
+      <input type="number" id="valor" placeholder="Ex: 5.50" /><br />
+
+      <button onclick="adicionarGasto()">Adicionar Gasto</button>
+      <button onclick="limparTudo()">Limpar Tudo</button>
+
+      <h3>Gastos:</h3>
+      <ul id="lista"></ul>
+
+      <h3>Total: R$ <span id="total">0.00</span></h3>
+    </div>
+
+    <script>
+      let total = 0;
+
+      function adicionarGasto() {
+        const descricao = document.getElementById("descricao").value;
+        const valor = parseFloat(document.getElementById("valor").value);
+
+        if (descricao === "" || isNaN(valor)) {
+          alert("Por favor, preencha todos os campos corretamente!");
+          return;
+        }
+
+        const lista = document.getElementById("lista");
+        const item = document.createElement("li");
+        item.textContent = `${descricao}: R$ ${valor.toFixed(2)}`;
+        lista.appendChild(item);
+
+        total += valor;
+        document.getElementById("total").textContent = total.toFixed(2);
+
+        // Limpa os campos após adicionar
+        document.getElementById("descricao").value = "";
+        document.getElementById("valor").value = "";
+      }
+
+      function limparTudo() {
+        document.getElementById("lista").innerHTML = "";
+        total = 0;
+        document.getElementById("total").textContent = "0.00";
+      }
+    </script>
+  </body>
+</html>
